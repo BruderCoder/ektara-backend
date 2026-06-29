@@ -23,7 +23,14 @@ if (!process.env.OPENAI_API_KEY) {
   process.exit(1);
 }
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+  baseURL: 'https://openrouter.ai/api/v1',
+  defaultHeaders: {
+    'HTTP-Referer': 'https://ektara-backend.onrender.com',
+    'X-Title': 'Ektara',
+  },
+});
 
 // Allow requests from any origin by default (fine for a prototype).
 // Tighten this to your actual frontend's domain before going further than a prototype.
@@ -70,7 +77,7 @@ app.post('/process-entry', async (req, res) => {
 
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
+      model: 'openai/gpt-4o-mini',
       temperature: 0.4,
       response_format: { type: 'json_object' },
       messages: [
@@ -164,7 +171,7 @@ app.post('/find-entries', async (req, res) => {
 
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
+      model: 'openai/gpt-4o-mini',
       temperature: 0,
       response_format: { type: 'json_object' },
       messages: [
