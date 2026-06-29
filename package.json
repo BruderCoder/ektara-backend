@@ -1,0 +1,19 @@
+{
+  "name": "ektara-backend",
+  "version": "1.0.0",
+  "description": "Minimal backend for Ektara AI — formats journal transcripts and generates 2nd-person summaries via OpenAI.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "openai": "^4.55.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
